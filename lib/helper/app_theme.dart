@@ -1,5 +1,5 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum Themes { sakuraTheme, blueTheme }
 
@@ -26,7 +26,6 @@ class AppTheme {
     subThemesData: const FlexSubThemesData(
       blendOnLevel: 30,
       elevatedButtonRadius: 8.0,
-      useTextTheme: true,
     ),
     visualDensity: FlexColorScheme.comfortablePlatformDensity,
   );
@@ -40,7 +39,6 @@ class AppTheme {
     subThemesData: const FlexSubThemesData(
       blendOnLevel: 30,
       elevatedButtonRadius: 8.0,
-      useTextTheme: true,
     ),
     visualDensity: FlexColorScheme.comfortablePlatformDensity,
   );

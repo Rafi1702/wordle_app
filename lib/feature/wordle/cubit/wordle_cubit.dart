@@ -29,7 +29,7 @@ class WordleCubit extends Cubit<WordleState> {
   int _column = 0;
   int _row = 0;
   final int _tried = 5;
-  Map<String, dynamic> _wordOccurences = {};
+  Map<String, dynamic> _wordOccurrences = {};
   final List<int> _tempWords = [];
   List<String> _wordsData = [];
   String _word = '';
@@ -60,7 +60,7 @@ class WordleCubit extends Cubit<WordleState> {
               .add(const CharacterModels(status: CharacterStatus.notExist));
         }
       }
-      _wordOccurences = countWordOccurences(_word);
+      _wordOccurrences = countWordOccurrences(_word);
 
       emit(
         state.copyWith(
@@ -144,7 +144,7 @@ class WordleCubit extends Cubit<WordleState> {
     }
 
     final updatedGuessedWord =
-        changeCharacterStatus(state.guessedWord, _row, _wordOccurences);
+        changeCharacterStatus(state.guessedWord, _row, _wordOccurrences);
 
     final updatedIsStageCompleted =
         isComplete(updatedGuessedWord[_row], _word, _tried, _row);
@@ -152,8 +152,8 @@ class WordleCubit extends Cubit<WordleState> {
     /* _isValid depends on _isStageCompleted, if stage is not completed yet, isValid should be false*/
     final updatedIsValid = updatedIsStageCompleted;
 
-    /* need to refresh _wordOccurences value for next submit */
-    _wordOccurences = countWordOccurences(_word);
+    /* need to refresh _wordOccurrences value for next submit */
+    _wordOccurrences = countWordOccurrences(_word);
 
     _row++;
     _column = 0;
@@ -202,7 +202,7 @@ class WordleCubit extends Cubit<WordleState> {
   }
 
   void onHintButton() async {
-    final updatedHintLimit = _hintLimit - 1;
+    final updatedHintLimit = _hintLimit -= 1;
     emit(state.copyWith(isHintAvailable: true));
 
     if (updatedHintLimit < 0) {
@@ -237,17 +237,17 @@ class WordleCubit extends Cubit<WordleState> {
   }
 
   /* Helper Function*/
-  Map<String, dynamic> countWordOccurences(String word) {
-    var wordOccurences = <String, dynamic>{};
+  Map<String, dynamic> countWordOccurrences(String word) {
+    var wordOccurrences = <String, dynamic>{};
     for (int i = 0; i < word.length; i++) {
-      if (wordOccurences.containsKey(word[i])) {
-        wordOccurences[word[i]] = wordOccurences[word[i]] + 1;
+      if (wordOccurrences.containsKey(word[i])) {
+        wordOccurrences[word[i]] = wordOccurrences[word[i]] + 1;
       } else {
-        wordOccurences[word[i]] = 1;
+        wordOccurrences[word[i]] = 1;
       }
     }
 
-    return wordOccurences;
+    return wordOccurrences;
   }
 
   bool isComplete(
@@ -264,7 +264,7 @@ class WordleCubit extends Cubit<WordleState> {
   List<List<CharacterModels>> changeCharacterStatus(
       List<List<CharacterModels>> guessedWord,
       int row,
-      Map<String, dynamic> wordOccurences) {
+      Map<String, dynamic> wordOccurrences) {
     final temp = List.generate(
       guessedWord.length,
       (r) => List.generate(
@@ -275,10 +275,10 @@ class WordleCubit extends Cubit<WordleState> {
 
     for (int i = 0; i < _word.length; i++) {
       if (_word[i] == temp[row][i].character &&
-          wordOccurences[temp[row][i].character] != 0) {
+          wordOccurrences[temp[row][i].character] != 0) {
         temp[row][i] = temp[row][i].copyWith(status: CharacterStatus.exist);
-        wordOccurences[temp[row][i].character!] =
-            wordOccurences[temp[row][i].character!] - 1;
+        wordOccurrences[temp[row][i].character!] =
+            wordOccurrences[temp[row][i].character!] - 1;
         continue;
       }
     }
@@ -286,11 +286,11 @@ class WordleCubit extends Cubit<WordleState> {
     for (int i = 0; i < _word.length; i++) {
       if (_word.contains(temp[row][i].character!) &&
           _word[i] != temp[row][i].character &&
-          wordOccurences[temp[row][i].character] != 0) {
+          wordOccurrences[temp[row][i].character] != 0) {
         temp[row][i] =
             temp[row][i].copyWith(status: CharacterStatus.existDifferentIndex);
-        wordOccurences[temp[row][i].character!] =
-            wordOccurences[temp[row][i].character!] - 1;
+        wordOccurrences[temp[row][i].character!] =
+            wordOccurrences[temp[row][i].character!] - 1;
       }
     }
 

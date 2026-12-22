@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
@@ -139,16 +139,27 @@ class _GiveUpAlert extends StatelessWidget {
     return BlocProvider.value(
       value: cubit,
       child: AlertDialog(
-        actions: [
-          TextButton(
-            child: const Text('Yes'),
-            onPressed: () {
-              cubit.onGiveUpButton();
-              Navigator.of(context).pop();
-            },
-          )
-        ],
-      ),
+          title: const Text("Finish Stage"),
+          actions: [
+            TextButton(
+              child: const Text('Yes'),
+              onPressed: () {
+                cubit.onGiveUpButton();
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.error,
+              ),
+              child: Text("No"),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+          content: Text("Giving up?",
+              style: Theme.of(context).typography.white.bodyLarge)),
     );
   }
 }
