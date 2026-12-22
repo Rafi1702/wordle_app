@@ -6,7 +6,7 @@ class ThemeLocalStorage {
 
   ThemeLocalStorage({required this.pref, required this.key});
 
-  int getlocalTheme() {
+  int getLocalTheme() {
     final theme = pref.getInt(key);
     return theme ?? 0;
   }

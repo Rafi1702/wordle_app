@@ -12,7 +12,7 @@ class SettingsRepository {
 
   bool get bgmValue => audioLocalStorage.getBgmValue();
 
-  int get localTheme => themeLocalStorage.getlocalTheme();
+  int get localTheme => themeLocalStorage.getLocalTheme();
 
   Future<void> setVolume(double volume) async {
     await audioLocalStorage.setVolume(volume);
