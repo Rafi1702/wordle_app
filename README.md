@@ -363,25 +363,6 @@ flutter test
 
 ---
 
-## How to Add Images to This README
-
-You can embed any image committed to this repository using a relative path:
-
-- **Standard Markdown:**
-  ```markdown
-  ![Tebak Kata Logo](docs/images/app_logo.png)
-  ```
-- **HTML `<img>` (recommended when controlling size or alignment):**
-  ```html
-  <p align="center">
-    <img src="docs/images/app_logo.png" alt="Tebak Kata Logo" width="220" />
-  </p>
-  ```
-
-> **Note:** Keep README images inside `docs/images/` instead of `assets/`. Because `pubspec.yaml` declares `- assets/`, anything placed there is bundled into your APK/IPA/web builds and increases app size, whereas `docs/images/` is completely ignored by the Flutter asset bundler.
-
----
-
 ## Known Limitations & Roadmap
 
 - **Help dialog copy mismatch:** `_HelpDialog` in `home_page.dart` currently describes a 5-letter word with 6 attempts, while the implemented gameplay uses **4- or 5-letter words** with **5 attempts**.
