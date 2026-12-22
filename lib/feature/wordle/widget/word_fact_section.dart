@@ -13,14 +13,11 @@ class BottomSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final basetextStyle = Theme.of(context)
-        .textTheme
-        .bodyLarge!
+    final baseTextStyle = (Theme.of(context).textTheme.bodyLarge ?? TextStyle())
         .copyWith(color: Theme.of(context).colorScheme.onPrimary);
-    final titleTextStyle = Theme.of(context)
-        .textTheme
-        .titleLarge!
-        .copyWith(color: Theme.of(context).colorScheme.onPrimary);
+    final titleTextStyle =
+        (Theme.of(context).textTheme.titleLarge ?? TextStyle())
+            .copyWith(color: Theme.of(context).colorScheme.onPrimary);
     final iconColor = Theme.of(context).colorScheme.onPrimary;
     return BlocBuilder<WordleCubit, WordleState>(
       buildWhen: (previous, current) =>
@@ -31,10 +28,6 @@ class BottomSection extends StatelessWidget {
       builder: (context, state) {
         if (state.isStageCompleted) {
           switch (state.wordFactStatus) {
-            case WordlePageStatus.loading:
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
             case WordlePageStatus.success:
               final phonetics = state.wordFact.first.phonetics;
               return GestureDetector(
@@ -71,11 +64,11 @@ class BottomSection extends StatelessWidget {
                         ],
                       ),
                       Text(state.wordFact.first.meanings.first.partOfSpeech,
-                          style: basetextStyle),
+                          style: baseTextStyle),
                       Text(
                           state.wordFact.first.meanings.first.definitions.first
                               .definition,
-                          style: basetextStyle),
+                          style: baseTextStyle),
                     ],
                   ),
                 ),
@@ -99,7 +92,7 @@ class BottomSection extends StatelessWidget {
                     ),
                     Text(
                       state.wordFactError,
-                      style: basetextStyle,
+                      style: baseTextStyle,
                       textAlign: TextAlign.center,
                     ),
                   ],
