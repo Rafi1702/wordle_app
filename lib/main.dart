@@ -8,6 +8,7 @@ import 'package:tebak_kata/data/local/random_word_remote.dart';
 import 'package:tebak_kata/data/local/theme_local_storage.dart';
 import 'package:tebak_kata/domain/repository/settings_repository.dart';
 import 'package:tebak_kata/domain/repository/wordle_repository.dart';
+import 'package:tebak_kata/feature/home/home_page.dart';
 import 'package:tebak_kata/feature/settings/cubit/settings_cubit.dart';
 import 'package:tebak_kata/feature/wordle/cubit/wordle_cubit.dart';
 import 'package:tebak_kata/feature/wordle/presentation/fact_words_page.dart';
@@ -15,7 +16,6 @@ import 'package:tebak_kata/feature/wordle/presentation/wordle_page.dart';
 
 import 'package:tebak_kata/helper/app_theme.dart';
 
-import 'package:tebak_kata/home_page.dart';
 
 const themeKey = "__theme__";
 const volumeKey = "___volume___";
